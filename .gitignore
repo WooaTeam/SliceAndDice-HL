@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.so
+*.np[yz]
+*.zip
+*.bag
+*.insv
+*.mp4
+*.jpg
+*.png
+*.log
+data/
+runs/
+SimplePlatter/
+demo-output/
+
