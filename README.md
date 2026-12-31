@@ -2,9 +2,9 @@
 
 [Wooa Team](https://github.com/WooaTeam) · [Demo data](https://github.com/WooaTeam/SliceAndDice-HL/releases/tag/v1.0.0) · [HL code](src/hl_cut/policy/solver.py)
 
-![An orange being cut in half, with the camera view on the left and our 3D reconstruction on the right](docs/orange.webp)
+![An orange being cut in half, with the camera view on the left and our hand-object reconstruction on the right](docs/orange.webp)
 
-*Head camera view (left) and our 3D reconstruction (right).*
+*Head camera view (left) and our hand-object reconstruction (right).*
 
 We use Heuristic Learning (HL) to reconstruct fruit cutting from five RGB-D views. When the knife cuts through the orange, we estimate the cutting plane, split the mesh and track each half separately.
 
