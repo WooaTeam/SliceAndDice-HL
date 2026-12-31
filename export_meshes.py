@@ -14,15 +14,16 @@ def main():
     p.add_argument("--clip", default="153002")
     args = p.parse_args()
     root = args.run.resolve(strict=True)
-    core = Path(__file__).resolve().parent / "gt/agent_cut"
+    core = Path(__file__).resolve().parent / "src/core"
     os.environ.update(D=str(root), S=str(core))
     sys.path.insert(0, str(core))
+    from cutbase import RECONSTRUCTION
     from timeline import Timeline
 
     if not args.clip.isalnum():
         p.error("Invalid clip ID")
-    doc = json.loads((root / "gt" / args.clip / "decisions.json").read_text())
-    seq = Timeline(doc).loadfit("gt")
+    doc = json.loads((root / RECONSTRUCTION / args.clip / "decisions.json").read_text())
+    seq = Timeline(doc).loadfit(RECONSTRUCTION)
     dest = root / "release/meshes" / args.clip
     dest.mkdir(exist_ok=True, parents=True)
     rows = []

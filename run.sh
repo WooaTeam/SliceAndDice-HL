@@ -20,4 +20,4 @@ done
 for d in board inputs poses semantic hands depth_check; do
     [[ -d "$1/$d" ]] || { echo "Missing $1/$d" >&2; exit 2; }
 done
-exec bash "$here/gt/hl_cut/joint/run.sh" "$1" "$2"
+exec bash "$here/src/hl_cut/joint/run.sh" "$1" "$2"

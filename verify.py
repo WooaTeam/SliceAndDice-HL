@@ -32,8 +32,8 @@ def main():
         help="Require byte-identical output on the reference platform",
     )
     args = p.parse_args()
-    gt = args.run / "gt" / "153002"
-    scene = json.loads((gt / "decisions.json").read_text())
+    reconstruction = args.run / "reconstruction" / "153002"
+    scene = json.loads((reconstruction / "decisions.json").read_text())
     check(scene["visual_only"], "Unexpected source of event decisions")
     check(
         len(scene["roots"]) == 3 and len(scene["cuts"]) == 12,
@@ -42,7 +42,7 @@ def main():
     events = np.array([c["k"] for c in scene["cuts"]])
     check(np.all(np.diff(events) > 0), "Unordered cut events")
     with (
-        np.load(gt / "tracks.npz", allow_pickle=False) as tracks,
+        np.load(reconstruction / "tracks.npz", allow_pickle=False) as tracks,
         np.load(args.run / "release/motion/153002.npz", allow_pickle=False) as tool,
     ):
         check(
