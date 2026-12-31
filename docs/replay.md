@@ -32,7 +32,9 @@ The knife mesh is in `release/motion/knife.obj`. Use `T_world_knife` from `relea
 
 ## About the preview
 
-The [README animation](orange.webp) shows frames 193–224 of capture `153002`. We ran the solver on a short clip (frames 174–225), using additional views of the resting knife to initialize the fit. The reconstruction splits the orange at frame 199. The colored skeletons show the supplied hand joints. We rendered the estimated meshes and knife poses in Blender from the head camera viewpoint.
+The [README animation](orange.webp) shows frames 193–224 of capture `153002`. The top row pairs the head camera (`WG`) with the reconstruction. The bottom row shows the four fixed cameras (`ZL`, `99`, `SL`, `Z4` from left to right). We cropped each view around the cutting board.
+
+We ran the solver on a short clip (frames 174–225), using additional views of the resting knife to initialize the fit. The reconstruction splits the orange at frame 199. The colored skeletons show the supplied hand joints. We rendered the estimated meshes and knife poses in Blender from the head camera viewpoint.
 
 ## What the solver sees
 
