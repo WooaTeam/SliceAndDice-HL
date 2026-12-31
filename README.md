@@ -14,14 +14,14 @@ The [v1.0.0 release](https://github.com/WooaTeam/SliceAndDice-HL/releases/tag/v1
 
 The RGB inputs are the actual synchronized JPEG frames. The depth maps preserve 16-bit measurements in millimetres. Four fixed views use a rectangular depth crop around the workspace, padded with zeros at the original resolution. The head view retains the entire depth image. The archive includes the calibrated inputs, mask observations and left/right joint estimates required by the solver. It excludes final tracks, cut times, parent labels, cutting planes, pretrained weights and raw BAG/INSV files.
 
-Keep the data within the authorized project team.
+The fixed-camera views include identifiable participants who consented to public release of this recording.
 
 ## Run the demo
 
-Use Linux x86-64 with Bash, GNU coreutils, CPython 3.12, g++ with OpenMP, unzip, and the system libraries for OpenCV. The replay runs on CPU. Allow about 12 GB of free space including the archive, unpacked data, environment and solver output. Download the ZIP from the private release into this checkout, or use GitHub CLI after authenticating with an account that has repository access.
+Use Linux x86-64 with Bash, GNU coreutils, CPython 3.12, g++ with OpenMP, unzip, and the system libraries for OpenCV. The replay runs on CPU. Allow about 12 GB of free space including the archive, unpacked data, environment and solver output. Download [the replay ZIP](https://github.com/WooaTeam/SliceAndDice-HL/releases/download/v1.0.0/SimplePlatter-153002-v1.zip) into this checkout, or use the first command below. No GitHub sign-in is required.
 
 ```bash
-gh release download v1.0.0 --pattern 'SimplePlatter-153002-v1.zip'
+curl -fL -O https://github.com/WooaTeam/SliceAndDice-HL/releases/download/v1.0.0/SimplePlatter-153002-v1.zip
 sha256sum -c SHA256SUMS
 unzip -q SimplePlatter-153002-v1.zip
 python3.12 -m venv .venv
