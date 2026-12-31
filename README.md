@@ -22,7 +22,7 @@ pip install -r requirements.txt
 
 ## 🚀 Run the demo
 
-Download **Simple Platter** (1.8 GB) and run the reconstruction. We've included camera calibration, segmentation masks and hand poses.
+**Simple Platter** is our test video. The 1.8 GB archive includes synchronized RGB-D frames, camera calibration, segmentation masks and hand poses.
 
 ```bash
 curl -fLO https://github.com/WooaTeam/SliceAndDice-HL/releases/download/v1.0.0/SimplePlatter-153002-v1.zip
@@ -32,13 +32,11 @@ bash run.sh SimplePlatter demo-output
 
 For another run, replace `demo-output` with a new directory name.
 
-### Check the results
-
-The recording starts with an orange, an apple and a cucumber. Our reconstruction finds **12 cuts** and tracks **15 pieces** by the last frame.
+### Check the results and export meshes
 
 ```bash
 python verify.py demo-output
 python export_meshes.py demo-output
 ```
 
-The exporter writes 27 OBJ files to `demo-output/release/meshes/153002/`, including the original fruit and all intermediate pieces. See [how to match each mesh to its 3D trajectory](docs/replay.md).
+You'll find the OBJ files in `demo-output/release/meshes/153002/`. See [how to match each mesh to its 3D trajectory](docs/replay.md).
