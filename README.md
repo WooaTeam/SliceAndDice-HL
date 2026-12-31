@@ -2,11 +2,11 @@
 
 [Wooa Team](https://github.com/WooaTeam) · [Demo data](https://github.com/WooaTeam/SliceAndDice-HL/releases/tag/v1.0.0) · [HL code](src/hl_cut/policy/solver.py)
 
-We used GPT 6.3 with [Heuristic Learning](https://trinkle23897.github.io/beating-neural-nets/) to discover code that reconstructs hand-object interactions in the **Cuts** task.
+We used GPT 6.3 with [Heuristic Learning](https://trinkle23897.github.io/beating-neural-nets/) to discover code for the **Cuts** task in hand-object interaction. The demo reconstructs when and where an object splits and how the resulting pieces move in 3D.
 
-![Five camera views of an orange being cut in half on the left and the reconstructed hands, knife and fruit on the right](docs/orange.webp)
+![Five views of an orange being cut on the left. On the right, the two halves move apart alongside the knife and the supplied hand skeletons.](docs/orange.webp)
 
-*Five synchronized RGB-D input views (left) and our hand-object reconstruction (right).*
+*Five synchronized RGB-D input views (left) and the reconstructed cutting sequence (right). The hand poses come from the dataset.*
 
 ## 🛠️ Installation
 

@@ -32,7 +32,7 @@ The knife mesh is in `release/motion/knife.obj`. Use `T_world_knife` from `relea
 
 ## About the preview
 
-The [README animation](orange.webp) shows frames 193–224 of capture `153002`. On the left, the four fixed views (`ZL`, `99`, `SL`, `Z4` from top to bottom) sit beside the head camera view (`WG`). We cropped all five inputs around the cutting board. The right half shows the hand-object reconstruction.
+The [README animation](orange.webp) shows frames 193–224 of capture `153002`. On the left, the four fixed views (`ZL`, `99`, `SL`, `Z4` from top to bottom) sit beside the head camera view (`WG`). We cropped all five inputs around the cutting board. The right half shows the reconstructed cutting sequence.
 
 We ran the solver on a short clip (frames 174–225), using additional views of the resting knife to initialize the fit. The reconstruction splits the orange at frame 199. The colored skeletons show the supplied hand joints. We rendered the estimated meshes and knife poses in Blender from the head camera viewpoint.
 
@@ -40,7 +40,9 @@ We ran the solver on a short clip (frames 174–225), using additional views of 
 
 Capture `153002` contains 1,476 synchronized samples at 10 Hz from four fixed cameras and one head camera. The fixed views include identifiable participants who consented to public release of this recording. The archive contains RGB frames, depth maps, calibration, masks and hand joint estimates. Fixed-camera depth maps store zeros outside the workspace. The head camera keeps the full depth image.
 
-The solver works offline. It first estimates [knife motion](../src/hl_cut/blade_fit/solve_blade.py) and [cut times](../src/hl_cut/joint/events.py). At each proposed cut it [ranks the current pieces](../src/hl_cut/auto/follow.py) and [estimates the cutting plane](../src/hl_cut/policy/solver.py) from the blade and the shape of the piece. It then fits the motion of the pieces and refines the knife trajectory.
+The demo reads [precomputed hand joints](../src/hl_cut/timing/native.py) and [fits simple 3D shapes](../src/hl_cut/platter/init_mixed.py) to the fruit and vegetables using first-frame masks from the four fixed cameras. It estimates the [motion of a predefined knife model](../src/hl_cut/blade_fit/solve_blade.py) and [when each cut occurs](../src/hl_cut/joint/events.py).
+
+For each proposed cut, the solver [identifies the piece being cut](../src/hl_cut/auto/follow.py), [estimates the cutting plane](../src/hl_cut/policy/solver.py) and [splits the mesh](../src/core/cutmesh.py). It then fits the motion of the resulting pieces and refines the knife trajectory.
 
 - `decisions/153002/algorithm.json` records why the solver accepted or rejected each cut.
 - `reconstruction/153002/frames.csv`, `quality.npz` and `metrics.json` report visibility, depth support and fitting quality.
